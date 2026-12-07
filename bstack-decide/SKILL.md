@@ -15,12 +15,13 @@ Point to evidence: file:line, existing patterns. Do not just state conclusions.
 - Read the notes file and add the user's answers since the last step. Follow [NOTES.md](../bstack/NOTES.md).
 - Answer from the code what the code can answer.
 - If the user gave notes with the ticket, the notes are the design. Do not list alternatives that contradict them. Raise only gaps that the notes leave open, or real conflicts with the code.
-- Do not put a case out of scope because of a guess, such as "this rarely happens". Cover the case, or ask the user. If you ask, call it an assumption.
+- Each decision must serve the ask in the ticket and the user's notes. If a gap is outside the ask, leave it out. Do not stretch broad words like "all" or "always" past what the ticket talks about.
+- Inside the ask, do not put a case out of scope because of a guess, such as "this rarely happens". Cover the case, or ask the user. If you ask, call it an assumption.
 - For each rule in the ticket, find which system it applies to: this API, a client, a front-end, a CLI. Read the lines around it. Only rules for the system you change are requirements.
 - Before you report a conflict in the ticket or the user's notes, quote both lines. Read their context. Report it only if it is still a conflict.
 - Find where the code already makes similar values or behaviour: pipelines, services, calculators, mappers.
   - Use the existing place, not new logic.
-  - Notice if the change copies a rule that already exists in another place.
+  - Notice if the change copies a rule that already exists in another place. Then call that existing code. Do not propose to refactor the other place.
   - If a place makes values of the same kind, the new value belongs there too. This is true even if the value does not exist there yet.
   - Read each line again before you cite it.
 - Find which choices the ticket leaves open. These all count: placement, a new calculation or an existing value, rounding, naming, data shape, anything that is saved.
@@ -69,6 +70,7 @@ The user must be able to read it in 30 seconds. Write in Simplified Technical En
   - Decisions are optional. **Decide** can be empty.
   - Never add a decision to fill the list.
   - Never add a decision that the ticket, the user's notes or the code already answers.
+  - Never add a decision about code or cases outside the ask.
   - All decisions are for the user. Do not address questions to the ticket's author.
 - **Settled:** max 5 points of one short sentence each. Omit the section if it is empty.
 - Do not use tables. Do not describe current behaviour beyond what one decision needs. Do not add a closing summary.
